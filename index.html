@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Useless Facts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-white to-indigo-50 min-h-screen flex items-center justify-center p-4">
+
+  <div class="text-center max-w-md w-full">
+    <!-- Judul -->
+    <h1 class="text-4xl font-bold text-gray-800 mb-6 flex items-center justify-center gap-2">
+      <span>🤯</span>
+      Random Useless Facts
+    </h1>
+
+    <!-- Kartu Fakta -->
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+      <p id="fact-text" class="text-gray-700 text-lg leading-relaxed mb-6">
+        The first oranges weren’t orange—they were green.
+      </p>
+
+      <!-- Tombol -->
+      <button id="next-fact-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors duration-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0-2a8.003 8.003 0 00-15.356-2m15.356 2H15" />
+        </svg>
+        Get Another Random Fact
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Daftar fakta acak
+    const facts = [
+      "The first oranges weren’t orange—they were green.",
+      "Octopuses have three hearts and blue blood.",
+      "A group of flamingos is called a 'flamboyance'.",
+      "Cows have best friends and get stressed when separated.",
+      "Wombat poop is cube-shaped to prevent it from rolling away.",
+      "Honey never spoils. Archaeologists have found edible honey in ancient Egyptian tombs.",
+      "A shrimp's heart is in its head.",
+      "There’s a species of jellyfish that can revert to its juvenile form after reaching adulthood — essentially making it biologically immortal.",
+      "Bananas are berries, but strawberries aren’t.",
+      "loading...",
+      "The shortest war in history lasted only 38 minutes — between Britain and Zanzibar in 1896."
+    ];
+
+    // Ambil elemen DOM
+    const factText = document.getElementById('fact-text');
+    const nextFactBtn = document.getElementById('next-fact-btn');
+
+    // Fungsi untuk mendapatkan fakta acak
+    function getRandomFact() {
+      const randomIndex = Math.floor(Math.random() * facts.length);
+      return facts[randomIndex];
+    }
+
+    // Tambahkan event listener ke tombol
+    nextFactBtn.addEventListener('click', () => {
+      factText.textContent = getRandomFact();
+    });
+  </script>
+
+</body>
+</html>
